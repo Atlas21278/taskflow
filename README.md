@@ -51,3 +51,8 @@ npm run reset-db  # remet db.json à son état initial (copie de db.seed.json)
 **Mise en ligne** : API sur Render (branche `tp3`, start `npx json-server db.json --host 0.0.0.0`),
 site sur Vercel avec la variable `VITE_API_URL` = adresse Render. `vercel.json` renvoie toutes les
 adresses vers `index.html`.
+
+## TP4 — TaskFlow en Next.js
+
+Projet Next.js dans le sous-dossier [`taskflow-next/`](taskflow-next/README.md) ; le projet React
+des TP1 à TP3 reste à la racine. Sur Vercel : Root Directory = `taskflow-next`.
