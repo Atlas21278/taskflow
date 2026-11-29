@@ -26,7 +26,6 @@ export function ProjectPage({ id }: { id: string }) {
         if (ignore) return;
         setProject(p);
         setTasks(t);
-        document.title = `${p.name} · TaskFlow`;
       })
       .catch((e) => {
         if (ignore) return;
