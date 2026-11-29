@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Card } from "./components/Card";
 import { FilterBar } from "./components/FilterBar";
 import { TaskForm } from "./components/TaskForm";
@@ -12,8 +13,8 @@ const INITIAL_TASKS: Task[] = [
 ];
 
 export default function App() {
-  // L'état : le parent possède les tâches et le filtre
-  const [tasks, setTasks] = useState<Task[]>(INITIAL_TASKS);
+  // Tâches sauvegardées dans le navigateur (hook personnalisé)
+  const [tasks, setTasks] = useLocalStorage<Task[]>("taskflow-tasks", INITIAL_TASKS);
   const [filter, setFilter] = useState<Filter>("all");
 
   // États dérivés : calculés pendant le rendu, jamais dupliqués dans un useState
