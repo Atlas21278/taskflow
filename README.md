@@ -16,8 +16,9 @@ Application de gestion de projets et de tâches, construite TP après TP
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173
-npm run build   # vérifie que le projet compile
+npm run dev       # API http://localhost:3001 + site http://localhost:5173
+npm run build     # vérifie que le projet compile
+npm run reset-db  # remet db.json à son état initial (copie de db.seed.json)
 ```
 
 ## TP1 — TaskFlow v0 : une liste de tâches typée
@@ -36,3 +37,17 @@ npm run build   # vérifie que le projet compile
 - `src/components/TaskForm.tsx` : focus automatique (`useRef`) et choix de la priorité
 - `src/components/FocusTimer.tsx` : minuteur 25:00, `setInterval` / `clearInterval`
 - `src/context/ThemeContext.tsx`, `src/components/ThemeToggle.tsx` : thème clair / sombre mémorisé
+
+## TP3 — TaskFlow multi-pages, connecté à une API
+
+- `db.json` / `db.seed.json` : les données de json-server (`/projects`, `/tasks`)
+- `src/api.ts` : `request()` commune, `ApiError`, une fonction par opération
+- `src/main.tsx`, `src/App.tsx`, `src/components/Layout.tsx` : `BrowserRouter`, routes, `NavLink`, `<Outlet />`
+- `src/pages/ProjectsPage.tsx` : liste des projets (chargement, erreur, nombre de tâches terminées)
+- `src/pages/ProjectPage.tsx` : un projet et ses tâches (POST, PATCH, DELETE)
+- `src/pages/NewProjectPage.tsx` : formulaire validé, redirection vers le projet créé
+- `src/pages/NotFoundPage.tsx` : adresse inconnue ou projet inexistant
+
+**Mise en ligne** : API sur Render (branche `tp3`, start `npx json-server db.json --host 0.0.0.0`),
+site sur Vercel avec la variable `VITE_API_URL` = adresse Render. `vercel.json` renvoie toutes les
+adresses vers `index.html`.

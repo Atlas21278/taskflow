@@ -1,0 +1,19 @@
+// Petits composants d'état, réutilisés par toutes les pages
+
+export function Loading() {
+  return (
+    <div className="loading" aria-busy="true">
+      <p className="muted">Chargement…</p>
+      <div className="skeleton" />
+      <div className="skeleton" />
+    </div>
+  );
+}
+
+export function ErrorMessage({ message }: { message: string }) {
+  return (
+    <p className="alert" role="alert">
+      {message}
+    </p>
+  );
+}
