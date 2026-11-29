@@ -4,7 +4,7 @@ import { Card } from "./components/Card";
 import { FilterBar } from "./components/FilterBar";
 import { TaskForm } from "./components/TaskForm";
 import { TaskList } from "./components/TaskList";
-import { nextStatus, type Filter, type Task } from "./types";
+import { nextStatus, type Filter, type Priority, type Task } from "./types";
 
 const INITIAL_TASKS: Task[] = [
   { id: "t1", title: "Installer Node.js 22", status: "done", priority: 1 },
@@ -27,8 +27,9 @@ export default function App() {
   }, [remaining]);
 
   // Mises à jour sans mutation : toujours un nouveau tableau
-  const add = (title: string) =>
-    setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, status: "todo", priority: 2 }]);
+  function add(title: string, priority: Priority) {
+    setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, status: "todo", priority }]);
+  }
   const cycle = (id: string) =>
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status: nextStatus(t.status) } : t)));
   const remove = (id: string) => setTasks((prev) => prev.filter((t) => t.id !== id));
