@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Card } from "./components/Card";
 import { FilterBar } from "./components/FilterBar";
+import { FocusTimer } from "./components/FocusTimer";
 import { TaskForm } from "./components/TaskForm";
 import { TaskList } from "./components/TaskList";
 import { nextStatus, type Filter, type Priority, type Task } from "./types";
@@ -42,6 +43,9 @@ export default function App() {
       <Card title="Mes tâches" actions={<FilterBar value={filter} onChange={setFilter} />}>
         <TaskForm onAdd={add} />
         <TaskList tasks={visible} onCycle={cycle} onRemove={remove} />
+      </Card>
+      <Card title="Concentration">
+        <FocusTimer />
       </Card>
     </main>
   );

@@ -266,3 +266,36 @@ textarea {
   text-align: center;
   margin: 8px 0;
 }
+
+/* ============ TP2 : thème sombre, en-tête, minuteur ============ */
+[data-theme="dark"] {
+  --bg: #11131a;
+  --surface: #1b1e29;
+  --text: #e8eaf2;
+  --muted: #9aa0b8;
+  --border: #2c3040;
+  --primary: #818cf8;
+  --on-primary: #11131a;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.timer__time {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
