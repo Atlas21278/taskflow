@@ -5,6 +5,8 @@ import { FilterBar } from "./components/FilterBar";
 import { FocusTimer } from "./components/FocusTimer";
 import { TaskForm } from "./components/TaskForm";
 import { TaskList } from "./components/TaskList";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { ThemeProvider } from "./context/ThemeContext";
 import { nextStatus, type Filter, type Priority, type Task } from "./types";
 
 const INITIAL_TASKS: Task[] = [
@@ -13,7 +15,7 @@ const INITIAL_TASKS: Task[] = [
   { id: "t3", title: "Terminer le TP1", status: "todo", priority: 1 },
 ];
 
-export default function App() {
+function Board() {
   // Tâches sauvegardées dans le navigateur (hook personnalisé)
   const [tasks, setTasks] = useLocalStorage<Task[]>("taskflow-tasks", INITIAL_TASKS);
   const [filter, setFilter] = useState<Filter>("all");
@@ -37,9 +39,12 @@ export default function App() {
 
   return (
     <main className="app">
-      <h1>
-        TaskFlow <small>{remaining} restante(s)</small>
-      </h1>
+      <header className="topbar">
+        <h1>
+          TaskFlow <small>{remaining} restante(s)</small>
+        </h1>
+        <ThemeToggle />
+      </header>
       <Card title="Mes tâches" actions={<FilterBar value={filter} onChange={setFilter} />}>
         <TaskForm onAdd={add} />
         <TaskList tasks={visible} onCycle={cycle} onRemove={remove} />
@@ -48,5 +53,14 @@ export default function App() {
         <FocusTimer />
       </Card>
     </main>
+  );
+}
+
+// Le fournisseur entoure l'application : tous les composants lisent le thème
+export default function App() {
+  return (
+    <ThemeProvider>
+      <Board />
+    </ThemeProvider>
   );
 }
