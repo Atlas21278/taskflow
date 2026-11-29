@@ -1,9 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Card } from "./components/Card";
 import { FilterBar } from "./components/FilterBar";
+import { FocusTimer } from "./components/FocusTimer";
 import { TaskForm } from "./components/TaskForm";
 import { TaskList } from "./components/TaskList";
-import { nextStatus, type Filter, type Task } from "./types";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { ThemeProvider } from "./context/ThemeContext";
+import { nextStatus, type Filter, type Priority, type Task } from "./types";
 
 const INITIAL_TASKS: Task[] = [
   { id: "t1", title: "Installer Node.js 22", status: "done", priority: 1 },
@@ -11,31 +15,52 @@ const INITIAL_TASKS: Task[] = [
   { id: "t3", title: "Terminer le TP1", status: "todo", priority: 1 },
 ];
 
-export default function App() {
-  // L'état : le parent possède les tâches et le filtre
-  const [tasks, setTasks] = useState<Task[]>(INITIAL_TASKS);
+function Board() {
+  // Tâches sauvegardées dans le navigateur (hook personnalisé)
+  const [tasks, setTasks] = useLocalStorage<Task[]>("taskflow-tasks", INITIAL_TASKS);
   const [filter, setFilter] = useState<Filter>("all");
 
   // États dérivés : calculés pendant le rendu, jamais dupliqués dans un useState
   const visible = filter === "all" ? tasks : tasks.filter((t) => t.status === filter);
   const remaining = tasks.filter((t) => t.status !== "done").length;
 
+  // Synchroniser le titre de l'onglet avec les tâches restantes
+  useEffect(() => {
+    document.title = remaining > 0 ? `(${remaining}) TaskFlow` : "TaskFlow";
+  }, [remaining]);
+
   // Mises à jour sans mutation : toujours un nouveau tableau
-  const add = (title: string) =>
-    setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, status: "todo", priority: 2 }]);
+  function add(title: string, priority: Priority) {
+    setTasks((prev) => [...prev, { id: crypto.randomUUID(), title, status: "todo", priority }]);
+  }
   const cycle = (id: string) =>
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status: nextStatus(t.status) } : t)));
   const remove = (id: string) => setTasks((prev) => prev.filter((t) => t.id !== id));
 
   return (
     <main className="app">
-      <h1>
-        TaskFlow <small>{remaining} restante(s)</small>
-      </h1>
+      <header className="topbar">
+        <h1>
+          TaskFlow <small>{remaining} restante(s)</small>
+        </h1>
+        <ThemeToggle />
+      </header>
       <Card title="Mes tâches" actions={<FilterBar value={filter} onChange={setFilter} />}>
         <TaskForm onAdd={add} />
         <TaskList tasks={visible} onCycle={cycle} onRemove={remove} />
       </Card>
+      <Card title="Concentration">
+        <FocusTimer />
+      </Card>
     </main>
+  );
+}
+
+// Le fournisseur entoure l'application : tous les composants lisent le thème
+export default function App() {
+  return (
+    <ThemeProvider>
+      <Board />
+    </ThemeProvider>
   );
 }

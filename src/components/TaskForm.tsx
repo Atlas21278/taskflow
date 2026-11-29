@@ -1,10 +1,18 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import type { Priority } from "../types";
 
-type Props = { onAdd: (title: string) => void };
+type Props = { onAdd: (title: string, priority: Priority) => void };
 
 export function TaskForm({ onAdd }: Props) {
-  // Champ contrôlé : la valeur affichée vient de l'état
+  // Champs contrôlés : la valeur affichée vient de l'état
   const [title, setTitle] = useState("");
+  const [priority, setPriority] = useState<Priority>(2); // Moyenne par défaut
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Au premier affichage, placer le curseur dans le champ
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
 
   // État dérivé : calculé à chaque rendu, jamais stocké dans un useState
   const error = title.length > 80 ? "80 caractères maximum" : null;
@@ -12,8 +20,9 @@ export function TaskForm({ onAdd }: Props) {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!title.trim() || error) return;
-    onAdd(title.trim()); // le parent crée la tâche
+    onAdd(title.trim(), priority);
     setTitle("");
+    inputRef.current?.focus(); // prêt pour la tâche suivante
   }
 
   return (
@@ -23,12 +32,22 @@ export function TaskForm({ onAdd }: Props) {
       </label>
       <input
         id="new-task"
+        ref={inputRef}
         value={title}
         placeholder="Nouvelle tâche"
         onChange={(e) => setTitle(e.target.value)}
         aria-invalid={!!error}
         aria-describedby="new-task-error"
       />
+      <select
+        aria-label="Priorité"
+        value={priority}
+        onChange={(e) => setPriority(Number(e.target.value) as Priority)}
+      >
+        <option value={1}>Haute</option>
+        <option value={2}>Moyenne</option>
+        <option value={3}>Basse</option>
+      </select>
       <button disabled={!title.trim() || !!error}>Ajouter</button>
       {error && (
         <p id="new-task-error" className="error" role="alert">

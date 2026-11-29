@@ -28,3 +28,11 @@ npm run build   # vérifie que le projet compile
 - `src/components/FilterBar.tsx` : quatre filtres, `aria-pressed` sur le filtre actif
 - `src/components/TaskItem.tsx`, `TaskList.tsx` : une ligne par tâche, message si la liste est vide
 - `src/App.tsx` : l'état (`tasks`, `filter`), les valeurs dérivées, `add` / `cycle` / `remove` sans mutation
+
+## TP2 — TaskFlow v1 : persistance, minuteur et thème
+
+- `src/hooks/useLocalStorage.ts` : comme `useState`, mais sauvegardé (clé `taskflow-tasks`)
+- `src/App.tsx` : titre de l'onglet « (n) TaskFlow » avec `useEffect`
+- `src/components/TaskForm.tsx` : focus automatique (`useRef`) et choix de la priorité
+- `src/components/FocusTimer.tsx` : minuteur 25:00, `setInterval` / `clearInterval`
+- `src/context/ThemeContext.tsx`, `src/components/ThemeToggle.tsx` : thème clair / sombre mémorisé
