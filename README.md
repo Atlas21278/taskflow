@@ -7,10 +7,13 @@ Application de gestion de projets et de tâches, construite TP après TP
 
 | TP  | Branche | Site |
 | --- | ------- | ---- |
-| TP1 | tp1 | _à compléter_ |
-| TP2 | tp2 | _à compléter_ |
-| TP3 | tp3 | _à compléter_ |
-| TP4 | tp4 | _à compléter_ |
+| TP1 | tp1 | https://taskflow-tp1-imzilen.vercel.app |
+| TP2 | tp2 | https://taskflow-tp2-imzilen.vercel.app |
+| TP3 | tp3 | https://taskflow-tp3-imzilen.vercel.app |
+| TP4 | tp4 | https://taskflow-tp4-imzilen.vercel.app |
+
+API du TP3 (Render) : https://taskflow-api-imzilen.onrender.com/projects
+(offre gratuite : la première visite peut prendre environ une minute, le temps que le service se réveille)
 
 ## Lancer le projet
 
