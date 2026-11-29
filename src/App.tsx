@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { Card } from "./components/Card";
 import { FilterBar } from "./components/FilterBar";
@@ -20,6 +20,11 @@ export default function App() {
   // États dérivés : calculés pendant le rendu, jamais dupliqués dans un useState
   const visible = filter === "all" ? tasks : tasks.filter((t) => t.status === filter);
   const remaining = tasks.filter((t) => t.status !== "done").length;
+
+  // Synchroniser le titre de l'onglet avec les tâches restantes
+  useEffect(() => {
+    document.title = remaining > 0 ? `(${remaining}) TaskFlow` : "TaskFlow";
+  }, [remaining]);
 
   // Mises à jour sans mutation : toujours un nouveau tableau
   const add = (title: string) =>
